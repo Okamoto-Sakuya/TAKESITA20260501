@@ -18,8 +18,14 @@ public class Bullet : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            Destroy(other.gameObject); // “GÁ‚·
-            Destroy(gameObject);       // ’eÁ‚·
+            // ƒXƒRƒA‰ÁZ
+            ScoreManager.instance.AddScore(10);
+
+            // Enemyíœ
+            Destroy(other.gameObject);
+
+            // ’eíœ
+            Destroy(gameObject);
         }
     }
 }
