@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class EnemySpawnTrigger : MonoBehaviour
 {
-    public GameObject enemyPrefab;
+    // 複数のEnemyPrefab
+    public GameObject[] enemyPrefabs;
+
     public int spawnCount = 3;
     public float spawnRange = 5f;
 
-    private bool hasSpawned = false;
+    // 何秒ごとにスポーン
+    public float spawnInterval = 3f;
 
-    private void OnTriggerEnter(Collider other)
+    private void Start()
     {
-        if (other.CompareTag("Player"))
-        {
-            SpawnEnemies();
-        }
+        InvokeRepeating(nameof(SpawnEnemies), spawnInterval, spawnInterval);
     }
 
     void SpawnEnemies()
@@ -28,7 +28,12 @@ public class EnemySpawnTrigger : MonoBehaviour
 
             Vector3 spawnPos = transform.position + offset;
 
-            Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
+            // ランダムなEnemyPrefab選択
+            int randomIndex = Random.Range(0, enemyPrefabs.Length);
+
+            GameObject randomEnemy = enemyPrefabs[randomIndex];
+
+            Instantiate(randomEnemy, spawnPos, Quaternion.identity);
         }
     }
 }
